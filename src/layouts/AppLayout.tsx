@@ -1,9 +1,15 @@
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { useLayoutEffect } from "react";
 import { NavLink, Link, Outlet, useLocation } from "react-router";
+import { usePlannerStore } from "../hooks/usePlannerStore";
+import { PlannerNotice } from "../components/planner/PlannerNotice";
+import { Button } from "../components/ui/Button";
 
 export function AppLayout() {
   const { pathname } = useLocation();
+  const favoriteCount = usePlannerStore((state) => state.favoriteIds.length);
+  const warning = usePlannerStore((state) => state.storageWarning);
+  const reload = usePlannerStore((state) => state.reload);
 
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
@@ -37,7 +43,7 @@ export function AppLayout() {
           </Link>
           <nav
             aria-label="Головна навігація"
-            className="flex items-center gap-6 text-sm"
+            className="order-last flex w-full items-center gap-6 text-sm sm:order-none sm:w-auto"
           >
             <NavLink
               to="/events"
@@ -48,6 +54,24 @@ export function AppLayout() {
               }
             >
               Події
+            </NavLink>
+            <NavLink
+              to="/favorites"
+              className={({ isActive }) =>
+                isActive
+                  ? "font-semibold text-orange-800"
+                  : "text-stone-600 hover:text-stone-900"
+              }
+            >
+              Обране
+              {favoriteCount > 0 && (
+                <span
+                  aria-hidden="true"
+                  className="ml-1.5 rounded-full bg-orange-100 px-1.5 py-0.5 text-[10px] text-orange-800"
+                >
+                  {favoriteCount}
+                </span>
+              )}
             </NavLink>
           </nav>
           <p className="ml-auto flex items-center gap-2 text-xs text-stone-600 sm:text-sm">
@@ -61,6 +85,17 @@ export function AppLayout() {
         tabIndex={-1}
         className="mx-auto w-full max-w-7xl flex-1 px-5 py-8 outline-none sm:px-8 sm:py-12"
       >
+        {warning && (
+          <div
+            role="status"
+            className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950"
+          >
+            <p className="max-w-2xl leading-relaxed">{warning}</p>
+            <Button variant="secondary" onClick={reload}>
+              Повторити відновлення
+            </Button>
+          </div>
+        )}
         <Outlet />
       </main>
       <footer className="mt-12 border-t border-stone-200">
@@ -76,6 +111,7 @@ export function AppLayout() {
           </a>
         </div>
       </footer>
+      <PlannerNotice />
     </div>
   );
 }
