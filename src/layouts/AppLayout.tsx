@@ -4,16 +4,20 @@ import { NavLink, Link, Outlet, useLocation } from "react-router";
 import { usePlannerStore } from "../hooks/usePlannerStore";
 import { PlannerNotice } from "../components/planner/PlannerNotice";
 import { Button } from "../components/ui/Button";
+import { usePlannerUi } from "../stores/plannerUiStore";
+import { PlannerDialogs } from "../components/planner/PlannerDialogs";
 
 export function AppLayout() {
   const { pathname } = useLocation();
   const favoriteCount = usePlannerStore((state) => state.favoriteIds.length);
   const warning = usePlannerStore((state) => state.storageWarning);
   const reload = usePlannerStore((state) => state.reload);
+  const closeDialog = usePlannerUi((state) => state.closeDialog);
 
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
-  }, [pathname]);
+    closeDialog();
+  }, [pathname, closeDialog]);
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -73,6 +77,16 @@ export function AppLayout() {
                 </span>
               )}
             </NavLink>
+            <NavLink
+              to="/my-events"
+              className={({ isActive }) =>
+                isActive
+                  ? "font-semibold text-orange-800"
+                  : "text-stone-600 hover:text-stone-900"
+              }
+            >
+              Мої події
+            </NavLink>
           </nav>
           <p className="ml-auto flex items-center gap-2 text-xs text-stone-600 sm:text-sm">
             <MapPin className="size-4" aria-hidden="true" />
@@ -111,6 +125,7 @@ export function AppLayout() {
           </a>
         </div>
       </footer>
+      <PlannerDialogs />
       <PlannerNotice />
     </div>
   );
