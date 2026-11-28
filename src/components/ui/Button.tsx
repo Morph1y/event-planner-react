@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes } from "react";
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: "primary" | "secondary";
+  variant?: "primary" | "secondary" | "danger";
 };
 
 export function Button({
@@ -12,7 +12,9 @@ export function Button({
   const variantClass =
     variant === "primary"
       ? "border-orange-700 bg-orange-700 text-white hover:border-orange-800 hover:bg-orange-800"
-      : "border-stone-300 bg-white text-stone-800 hover:bg-stone-100";
+      : variant === "danger"
+        ? "border-red-700 bg-red-700 text-white hover:border-red-800 hover:bg-red-800"
+        : "border-stone-300 bg-white text-stone-800 hover:bg-stone-100";
 
   return (
     <button

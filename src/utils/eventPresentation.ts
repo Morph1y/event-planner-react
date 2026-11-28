@@ -38,6 +38,10 @@ export function eventPriceLabel(event: Event): string {
   );
 }
 
+export function formatEventDateTime(isoDate: string): string {
+  return dateTimeFormat.format(new Date(isoDate));
+}
+
 export const eventStatusLabels = {
   cancelled: "Подію скасовано",
   rescheduled: "Час події змінено",

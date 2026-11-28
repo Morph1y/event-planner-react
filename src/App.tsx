@@ -6,6 +6,7 @@ import { EventDetailsPage } from "./pages/EventDetailsPage";
 import { VenueDetailsPage } from "./pages/VenueDetailsPage";
 import { FavoritesPage } from "./pages/FavoritesPage";
 import { MyEventsPage } from "./pages/MyEventsPage";
+import { PersonalEventDetailsPage } from "./pages/PersonalEventDetailsPage";
 
 export default function App() {
   return (
@@ -17,6 +18,10 @@ export default function App() {
         <Route path="venues/:venueId" element={<VenueDetailsPage />} />
         <Route path="favorites" element={<FavoritesPage />} />
         <Route path="my-events" element={<MyEventsPage />} />
+        <Route
+          path="my-events/:personalId"
+          element={<PersonalEventDetailsPage />}
+        />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

@@ -1,6 +1,13 @@
 import { useEffect } from "react";
-import { useSearchParams } from "react-router";
-import { CalendarDays, MapPin, Pencil, Plus } from "lucide-react";
+import { Link, useSearchParams } from "react-router";
+import {
+  ArrowUpRight,
+  CalendarDays,
+  MapPin,
+  Pencil,
+  Plus,
+  Trash2,
+} from "lucide-react";
 import { usePlannerStore } from "../hooks/usePlannerStore";
 import { usePlannerUi } from "../stores/plannerUiStore";
 import { personalCategoryLabels } from "../types/planner";
@@ -12,6 +19,7 @@ export function MyEventsPage() {
   const events = usePlannerStore((state) => state.personalEvents);
   const openCreate = usePlannerUi((state) => state.openCreate);
   const openEdit = usePlannerUi((state) => state.openEdit);
+  const openDelete = usePlannerUi((state) => state.openDelete);
   const [params, setParams] = useSearchParams();
   const sort = params.get("sort") === "newest" ? "newest" : "soonest";
   const visible = [...events].sort((a, b) =>
@@ -85,8 +93,8 @@ export function MyEventsPage() {
             {visible.map((event) => (
               <li key={event.id}>
                 <article className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6">
-                  <div className="flex flex-wrap items-start justify-between gap-4">
-                    <div className="min-w-0 flex-1">
+                  <div className="flex flex-col items-start justify-between gap-4 sm:flex-row">
+                    <div className="w-full min-w-0 flex-1 sm:w-auto">
                       <div className="mb-3 flex flex-wrap items-center gap-3 text-xs">
                         <span className="rounded-full bg-stone-100 px-3 py-1.5 text-stone-600">
                           {personalCategoryLabels[event.category]}
@@ -96,7 +104,12 @@ export function MyEventsPage() {
                         </span>
                       </div>
                       <h2 className="break-words text-xl font-semibold tracking-tight">
-                        {event.title}
+                        <Link
+                          to={`/my-events/${encodeURIComponent(event.id)}`}
+                          className="hover:text-orange-800"
+                        >
+                          {event.title}
+                        </Link>
                       </h2>
                       <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-stone-600">
                         <p className="flex items-start gap-2">
@@ -111,7 +124,9 @@ export function MyEventsPage() {
                             className="mt-0.5 size-4 shrink-0"
                             aria-hidden="true"
                           />
-                          <span className="break-words">{event.location}</span>
+                          <span className="min-w-0 break-words">
+                            {event.location}
+                          </span>
                         </p>
                       </div>
                     </div>
@@ -124,6 +139,21 @@ export function MyEventsPage() {
                       >
                         <Pencil className="size-4" aria-hidden="true" />
                       </button>
+                      <button
+                        type="button"
+                        onClick={() => openDelete(event.id)}
+                        aria-label={`Видалити подію «${event.title}»`}
+                        className="pressable inline-flex size-11 items-center justify-center rounded-xl border border-stone-200 text-stone-600 hover:border-red-300 hover:text-red-700"
+                      >
+                        <Trash2 className="size-4" aria-hidden="true" />
+                      </button>
+                      <Link
+                        to={`/my-events/${encodeURIComponent(event.id)}`}
+                        aria-label={`Деталі події «${event.title}»`}
+                        className="pressable inline-flex size-11 items-center justify-center rounded-xl border border-stone-200 text-stone-600 hover:bg-stone-100"
+                      >
+                        <ArrowUpRight className="size-4" aria-hidden="true" />
+                      </Link>
                     </div>
                   </div>
                 </article>

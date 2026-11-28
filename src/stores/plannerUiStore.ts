@@ -1,6 +1,7 @@
 import { create } from "zustand";
 
-type PlannerDialog = { mode: "create" } | { mode: "edit"; id: string };
+type PlannerDialog =
+  { mode: "create" } | { mode: "edit" | "delete"; id: string };
 
 interface Notice {
   id: string;
@@ -12,6 +13,7 @@ interface PlannerUiState {
   dialog: PlannerDialog | null;
   openCreate: () => void;
   openEdit: (id: string) => void;
+  openDelete: (id: string) => void;
   closeDialog: () => void;
   notice: Notice | null;
   notify: (text: string, kind?: Notice["kind"]) => void;
@@ -22,6 +24,7 @@ export const usePlannerUi = create<PlannerUiState>()((set) => ({
   dialog: null,
   openCreate: () => set({ dialog: { mode: "create" } }),
   openEdit: (id) => set({ dialog: { mode: "edit", id } }),
+  openDelete: (id) => set({ dialog: { mode: "delete", id } }),
   closeDialog: () => set({ dialog: null }),
   notice: null,
   notify: (text, kind = "success") =>

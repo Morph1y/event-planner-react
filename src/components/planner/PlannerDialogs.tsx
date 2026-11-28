@@ -1,6 +1,7 @@
 import { usePlannerUi } from "../../stores/plannerUiStore";
 import { usePlannerStore } from "../../hooks/usePlannerStore";
 import { PersonalEventDialog } from "./PersonalEventDialog";
+import { DeletePersonalEventDialog } from "./DeletePersonalEventDialog";
 import { Modal } from "../ui/Modal";
 import { Button } from "../ui/Button";
 
@@ -19,5 +20,9 @@ export function PlannerDialogs() {
         <Button onClick={close}>Закрити</Button>
       </Modal>
     );
-  return <PersonalEventDialog key={event.id} event={event} onClose={close} />;
+  return dialog.mode === "edit" ? (
+    <PersonalEventDialog key={event.id} event={event} onClose={close} />
+  ) : (
+    <DeletePersonalEventDialog event={event} onClose={close} />
+  );
 }
