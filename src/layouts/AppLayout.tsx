@@ -1,14 +1,16 @@
 import { ArrowUpRight, MapPin } from "lucide-react";
-import { useLayoutEffect } from "react";
+import { Suspense, useLayoutEffect } from "react";
 import { NavLink, Link, Outlet, useLocation } from "react-router";
 import { usePlannerStore } from "../hooks/usePlannerStore";
 import { PlannerNotice } from "../components/planner/PlannerNotice";
 import { Button } from "../components/ui/Button";
 import { usePlannerUi } from "../stores/plannerUiStore";
 import { PlannerDialogs } from "../components/planner/PlannerDialogs";
+import { RouteBoundary } from "../components/ui/RouteBoundary";
+import { AsyncState } from "../components/ui/AsyncState";
 
 export function AppLayout() {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const favoriteCount = usePlannerStore((state) => state.favoriteIds.length);
   const warning = usePlannerStore((state) => state.storageWarning);
   const reload = usePlannerStore((state) => state.reload);
@@ -110,7 +112,15 @@ export function AppLayout() {
             </Button>
           </div>
         )}
-        <Outlet />
+        <RouteBoundary key={pathname + search}>
+          <Suspense
+            fallback={
+              <AsyncState kind="loading" message="Відкриваємо сторінку." />
+            }
+          >
+            <Outlet />
+          </Suspense>
+        </RouteBoundary>
       </main>
       <footer className="mt-12 border-t border-stone-200">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-7 text-xs text-stone-500 sm:px-8">
