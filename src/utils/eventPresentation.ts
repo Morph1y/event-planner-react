@@ -16,7 +16,10 @@ const dateTimeFormat = new Intl.DateTimeFormat("uk-UA", {
   timeZone: "Europe/Helsinki",
 });
 
-export function eventTimeLabel(event: Event, now = Date.now()): string {
+export function eventTimeLabel(
+  event: Pick<Event, "startsAt" | "endsAt">,
+  now = Date.now(),
+): string {
   const start = event.startsAt ? new Date(event.startsAt) : null;
   const end = event.endsAt ? new Date(event.endsAt) : null;
   if (start && end && start.getTime() <= now && end.getTime() >= now) {
@@ -33,6 +36,10 @@ export function eventPriceLabel(event: Event): string {
     event.price ||
     (event.isFree === false ? "Платна подія" : "Ціну уточнює організатор")
   );
+}
+
+export function formatEventDateTime(isoDate: string): string {
+  return dateTimeFormat.format(new Date(isoDate));
 }
 
 export const eventStatusLabels = {
